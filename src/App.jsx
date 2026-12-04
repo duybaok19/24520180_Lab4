@@ -11,6 +11,7 @@ import PersonDetail from './people/PersonDetail';
 import NotFound from './people/NotFound';
 import SimpleForm from './form/SimpleForm';
 import ForumChannels from './forum/ForumChannels';
+import PhotoGalleryLayout from './gallery/PhotoGalleryLayout';
 
 import './people/people.css';
 import './forum/forum.css';
@@ -29,6 +30,10 @@ function App() {
 
         <NavLink to="/forum">
           Forum
+        </NavLink>
+
+        <NavLink to="/gallery">
+          Gallery
         </NavLink>
       </nav>
 
@@ -51,6 +56,8 @@ function App() {
 
         <Route path="/forum" element={<ForumChannels />} />
 
+        <Route path="/gallery" element={<PhotoGalleryLayout />} />
+
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
@@ -58,6 +65,7 @@ function App() {
 }
 
 export default App;
+
 
 
 

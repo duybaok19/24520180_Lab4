@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="600" viewBox="0 0 800 600"
+     role="img" aria-labelledby="title description">
+  <title id="title">ph-12 - Hình minh họa hư cấu</title>
+  <desc id="description">Ảnh minh họa hư cấu được tạo từ các hình học đơn giản.</desc>
+  <rect width="800" height="600" fill="#344B54"/>
+  <circle cx="400" cy="220" r="105" fill="#D8A17C"/><path d="M180 570 Q190 350 400 350 Q610 350 620 570Z" fill="#D6B47C"/><path d="M290 170 Q320 70 450 120 Q520 160 500 250 Q430 150 300 230Z" fill="#292D32"/>
+  <rect x="20" y="550" width="100" height="30" rx="5" fill="#344B54" opacity="0.9"/>
+  <text x="32" y="571" font-family="Arial, sans-serif"
+        font-size="16" font-weight="bold" fill="#FFFFFF">ph-12</text>
+  <text x="780" y="580" text-anchor="end"
+        font-family="Arial, sans-serif" font-size="12"
+        fill="#FFFFFF" opacity="0.9">HÌNH MINH HỌA HƯ CẤU</text>
+</svg>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="600" viewBox="0 0 800 600"
+     role="img" aria-labelledby="title description">
+  <title id="title">ph-05 - Hình minh họa hư cấu</title>
+  <desc id="description">Ảnh minh họa hư cấu được tạo từ các hình học đơn giản.</desc>
+  <rect width="800" height="600" fill="#203B56"/>
+  <rect x="100" y="160" width="150" height="330" fill="#D88C58"/><rect x="280" y="90" width="180" height="400" fill="#83A6A0"/><rect x="490" y="200" width="210" height="290" fill="#D8B56D"/>
+  <rect x="20" y="550" width="100" height="30" rx="5" fill="#203B56" opacity="0.9"/>
+  <text x="32" y="571" font-family="Arial, sans-serif"
+        font-size="16" font-weight="bold" fill="#FFFFFF">ph-05</text>
+  <text x="780" y="580" text-anchor="end"
+        font-family="Arial, sans-serif" font-size="12"
+        fill="#FFFFFF" opacity="0.9">HÌNH MINH HỌA HƯ CẤU</text>
+</svg>

@@ -1,35 +1,63 @@
-import { Routes, Route, Navigate } from 'react-router';
+import {
+  Routes,
+  Route,
+  Navigate,
+  NavLink,
+} from 'react-router';
 
 import { PEOPLE } from './data/people';
 import PeopleLayout from './people/PeopleLayout';
 import PersonDetail from './people/PersonDetail';
 import NotFound from './people/NotFound';
 import SimpleForm from './form/SimpleForm';
+import ForumChannels from './forum/ForumChannels';
 
 import './people/people.css';
+import './forum/forum.css';
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Navigate to="/people" replace />} />
+    <>
+      <nav aria-label="Main">
+        <NavLink to="/people">
+          People
+        </NavLink>
 
-      <Route path="/people" element={<PeopleLayout people={PEOPLE} />}>
-        <Route
-          index
-          element={<p>Chọn một người ở danh sách bên trái.</p>}
-        />
+        <NavLink to="/form">
+          Form
+        </NavLink>
 
-        <Route
-          path=":id"
-          element={<PersonDetail people={PEOPLE} />}
-        />
-      </Route>
-      <Route path="/form" element={<SimpleForm />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+        <NavLink to="/forum">
+          Forum
+        </NavLink>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Navigate to="/people" replace />} />
+
+        <Route path="/people" element={<PeopleLayout people={PEOPLE} />}>
+          <Route
+            index
+            element={<p>Chọn một người ở danh sách bên trái.</p>}
+          />
+
+          <Route
+            path=":id"
+            element={<PersonDetail people={PEOPLE} />}
+          />
+        </Route>
+
+        <Route path="/form" element={<SimpleForm />} />
+
+        <Route path="/forum" element={<ForumChannels />} />
+
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   );
 }
 
 export default App;
+
 
 

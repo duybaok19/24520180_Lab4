@@ -1,5 +1,4 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
 
 const outputDir = new URL('../public/gallery/', import.meta.url);
 
@@ -42,7 +41,7 @@ for (let i = 0; i < designs.length; i++) {
         fill="${fg}" opacity="0.9">HÌNH MINH HỌA HƯ CẤU</text>
 </svg>`;
 
-  await writeFile(join(outputDir.pathname, `${id}.svg`), svg, 'utf8');
+   await writeFile(new URL(`${id}.svg`, outputDir), svg, 'utf8');
 }
 
 console.log('Generated 12 fictional gallery SVG illustrations.');

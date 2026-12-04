@@ -3,8 +3,6 @@
 Phan Lê Duy Bảo — 24520180
 Web Application Development, Lab 4 (phần Exercise)
 
-Trong lúc làm Lab 4, em có dùng AI để sinh test và code. Dưới đây là 3 lỗi của AI mà em gặp thật, em ghi lại prompt, đoạn code sai, cách em phát hiện và cách em sửa.
-
 ---
 
 ## Lỗi 1: Test của form viết sai (Task 2.1)
@@ -112,7 +110,7 @@ Em cũng xóa dòng `not.toEqual` ở test (1). Sau khi có hook ở commit C11 
 **Commit lỗi:** `feat: express forum rest api`
 **Commit sửa:** `chore: configure eslint for server and remove unused catch bindings`
 
-**Prompt em dùng:** prompt task 3.2 trong `TASK_DECOMPOSITION.md` (viết `db.js`, `app.js`, `server.js` trong thư mục `server/`, không hardcode origin và port).
+**Prompt em dùng:** prompt task 3.2 trong `TASK_DECOMPOSITION_Exercises.md` (viết `db.js`, `app.js`, `server.js` trong thư mục `server/`, không hardcode origin và port).
 
 **AI viết ra:**
 ```js

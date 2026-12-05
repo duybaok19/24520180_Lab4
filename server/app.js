@@ -7,6 +7,7 @@ import {
   getMessagesByForum,
   addMessage,
 } from './db.js';
+import { createSwipeRouter } from './swipeRoutes.js'; // NEW
 
 const app = express();
 
@@ -124,6 +125,11 @@ app.post('/api/messages/:forum', async (req, res) => {
   }
 });
 
+// NEW: khe gắn router vuốt thẻ, đặt TRƯỚC error handler bên dưới.
+// Router thật chỉ được gắn vào khe này sau khi kết nối MongoDB (xem server.js).
+const swipeSlot = express.Router();
+app.use('/api', swipeSlot);
+
 // Handle malformed JSON body
 // Express nhận biết error handler qua đúng 4 tham số nên `next` phải giữ lại.
 // eslint-disable-next-line no-unused-vars
@@ -138,5 +144,10 @@ app.use((err, req, res, next) => {
     error: 'Internal server error',
   });
 });
+
+// NEW: dùng trong server.js sau khi đã có models.
+export function mountSwipeRoutes(models) {
+  swipeSlot.use(createSwipeRouter(models));
+}
 
 export default app;

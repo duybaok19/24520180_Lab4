@@ -1,7 +1,7 @@
 # AI_FAILURE_AUDIT.md — Lab 4
 
 Phan Lê Duy Bảo — 24520180
-Web Application Development, Lab 4 (phần Exercise)
+Web Application Development, Lab 4 (phần Exercise và Homework)
 
 ---
 
@@ -164,3 +164,139 @@ Sau khi sửa `npm run lint` không còn lỗi.
 - `curl -i` để thử 200, 404, 400 và header CORS
 - React DevTools Profiler: gõ 1 phím chỉ có 1 commit (commit thứ hai là do ô input mất focus khi bấm Stop)
 - Network của Chrome: request bị `(canceled)` khi đổi kênh nhanh, `(failed)` khi tắt server, 400 khi gửi thiếu tên
+
+---
+
+# Phần Homework
+
+Em làm HW1 (Photo Gallery) và HW2 (Card-Swipe Deck). HW3 em chưa thực hiện.
+
+## Lỗi 4: Trang gallery chỉ đạt SEO 83 trên Lighthouse (HW1)
+
+**Commit sửa:** `fix: add meta description and robots.txt for lighthouse`
+
+**AI viết ra:** trang `index.html` và cấu hình gallery của AI không có `<meta name="description">` và không có `robots.txt` hợp lệ.
+
+**Sai ở đâu:** test và lint đều xanh, nhưng Lighthouse (chạy trên `npm run build && npm run preview`) báo SEO **83** và Best Practices **96** cho `/gallery`, trong khi `/people` đạt 100 ở SEO.
+
+**Em phát hiện bằng cách:** chạy Lighthouse ở chế độ ẩn danh và đọc mục chi tiết SEO/Best Practices.
+
+**Em sửa thành:** thêm meta description, thêm `public/robots.txt`, đo lại.
+
+## Lỗi 5: Test gallery của AI có assertion sai và thiếu (HW1)
+
+**Commit:** `test: add fail tests for photo gallery deep links` (bản em đã sửa trước khi commit)
+
+**AI viết ra:** các assertion kiểu `expect(null).not.toHaveAttribute(...)`, kiểm tra URL bằng chuỗi con thay vì so khớp chính xác `?category=city`, và dựa vào việc jsdom tự xử lý `<form method="dialog">`.
+
+**Sai ở đâu:**
+- Truy vấn `dialog` trả về `null` nên `.not.toHaveAttribute` ném lỗi thay vì kiểm tra gì cả.
+- So chuỗi con làm test xanh dù URL sai tham số.
+- jsdom bỏ qua `method="dialog"` nên nút đóng không thực sự đóng dialog trong test.
+- Khi mở ảnh, test không kiểm tra category còn nguyên trong URL.
+
+**Em phát hiện bằng cách:** đọc test đối chiếu với contract deep link, và `npm test` báo 3 test đỏ ở bước implement (`3 failed | 25 passed`).
+
+**Em sửa thành:** viết helper `renderAt`, `getSearch`, `getOpenDialog` (`document.querySelector('dialog[open]')`), đóng dialog bằng `act(() => dialog.close())`, so khớp chính xác `?category=city`.
+
+## Lỗi 6: Test swipeLogic dùng `id` trong khi MongoDB dùng `_id` (HW2)
+
+**Commit:** `test: add fail tests for swipe state logic` (bản em đã sửa trước khi commit)
+
+**AI viết ra:** hồ sơ mẫu trong test có `id: 'p1'` và `remainingDeck` lọc theo `profile.id`.
+
+**Sai ở đâu:** dữ liệu thật từ Atlas có `_id`. Nếu giữ test này thì code lọc thẻ theo `id` sẽ hiển thị lại thẻ đã swipe khi nối với server thật, nhưng test vẫn xanh.
+
+**Em phát hiện bằng cách:** so contract dữ liệu với kết quả `curl localhost:3001/api/profiles` (có `_id`).
+
+**Em sửa thành:** đổi toàn bộ fixture sang `_id`, `remainingDeck` lọc theo `profile._id`.
+
+## Lỗi 7: Model giả trong test API cho phép client ghi đè `createdAt` (HW2)
+
+**Commit:** `test: add fail tests for swipe api` (bản em đã sửa trước khi commit)
+
+**AI viết ra:** hàm `create` của model giả là `{ ...doc, _id, createdAt }`, nên giá trị `createdAt` do client gửi lên ghi đè giá trị hệ thống.
+
+**Sai ở đâu:** test không phát hiện được lỗi mass assignment, vì model giả cư xử khác Mongoose thật. Ngoài ra thiếu test cho `profileId` dài 12 ký tự (hợp lệ với `mongoose.isValidObjectId` nhưng không phải ObjectId 24 hex) và `profileId` là object.
+
+**Em phát hiện bằng cách:** đọc model giả và tự hỏi "client gửi `createdAt` thì server có bỏ qua không?".
+
+**Em sửa thành:** đổi thứ tự thành `{ _id: nextId(), createdAt: new Date(), ...doc }`, dùng regex `/^[0-9a-fA-F]{24}$/` thay cho `isValidObjectId`, và thêm 2 test cho 12 ký tự và object.
+
+## Lỗi 8: AI viết lại `server/app.js` làm mất các sửa lint trước đó (HW2)
+
+**Commit:** `feat: mongoose models and swipe api`
+
+**AI viết ra:** bản `app.js` viết lại hoàn toàn: thêm một 404 handler (bản gốc không có), đổi vị trí error handler, và dùng lại `catch (error)` không dùng tới, bỏ dòng `eslint-disable-next-line` cho tham số `next`.
+
+**Sai ở đâu:** làm lại đúng 4 lỗi lint đã sửa ở Lỗi 3 (`npm run lint` báo lỗi), và xáo trộn thứ tự middleware.
+
+**Em phát hiện bằng cách:** `git diff server/app.js` và `npm run lint`.
+
+**Em sửa thành:** `git checkout server/app.js` để lấy lại bản gốc, thêm đúng phần cần (`swipeSlot` và `mountSwipeRoutes`) trước error handler, đổi `catch (error)` thành `catch {` ở `swipeRoutes.js`.
+
+## Lỗi 9: Test SwipeDeck assertion đồng bộ cho state bất đồng bộ và ràng buộc quá mức (HW2)
+
+**Commit:** `test: add fail tests for swipe deck` (bản em đã sửa trước khi commit)
+
+**AI viết ra:** sau `pointerSwipe(...)` và `user.click(...)` kiểm tra ngay `Ben` và điểm 10 (không `waitFor`), trong khi swipe chỉ đổi state sau khi POST xong; `getByText('Ben')` thay vì kiểm tra thẻ hiện tại; ép `signal: expect.any(AbortSignal)` và chuỗi lỗi `'Failed to create swipe'`; `getByText('21')`; biến `url` không dùng; LIFO chỉ đếm số DELETE, không kiểm tra thứ tự id.
+
+**Sai ở đâu:** test đỏ oan với code đúng, và nhiều test xanh nhầm với code sai (thẻ xếp chồng vẫn qua `getByText`).
+
+**Em phát hiện bằng cách:** đọc test đối chiếu contract trước khi commit.
+
+**Em sửa thành:** dùng `waitFor`, đúng một `role="article"` là thẻ hiện tại, kiểm tra id DELETE theo thứ tự, thêm test kéo trái/lên, DELETE lỗi, lỗi tải, lịch sử từ server.
+
+## Lỗi 10: `touch-action: pan-y` làm hỏng vuốt lên trên màn cảm ứng (HW2)
+
+**Commit:** `feat: implement swipe deck` (sửa trước khi commit)
+
+**AI viết ra:** `.swipe-card { touch-action: pan-y; }` cùng handler `onPointerCancel` hủy gesture.
+
+**Sai ở đâu:** với `pan-y` trình duyệt giành quyền cuộn khi kéo dọc và bắn `pointercancel`, nên gesture vuốt lên (PASS) không chạy trên điện thoại. jsdom không mô phỏng được nên test vẫn xanh.
+
+**Em phát hiện bằng cách:** đọc CSS khi review, không do test.
+
+**Em sửa thành:** `touch-action: none`.
+
+## Lỗi 11: Tải hồ sơ lỗi vẫn hiện "Hết thẻ" (HW2)
+
+**Commit test đỏ:** `test: load failure must not show empty deck`
+**Commit sửa:** `fix: do not show empty deck when loading fails`
+
+**AI viết ra:** nhánh cuối của `SwipeDeck` luôn render "Hết thẻ" khi `currentProfile` là `null`, kể cả khi GET `/api/profiles` thất bại.
+
+**Sai ở đâu:** người dùng hiểu nhầm là đã xem hết hồ sơ trong khi thực ra chưa tải được. Test ban đầu không bắt vì chỉ kiểm tra có `role="alert"` và không có `article`.
+
+**Em phát hiện bằng cách:** đọc code đối chiếu hành vi khi lỗi.
+
+**Em sửa thành:** thêm assertion vào test (đỏ), rồi thêm state `loaded` chỉ `true` khi tải thành công (xanh).
+
+## Tóm tắt Homework theo 3 nhóm của slide
+
+**AI Code Failures:** lỗi 4 (SEO), 12 (đường dẫn make-gallery), 8 (viết lại `app.js` làm hỏng lint), 10 (`touch-action`), 11 (hiện "Hết thẻ" khi lỗi).
+
+**Test không đáng tin:** lỗi 5, 6, 7, 9.
+
+**Engineering Verification:** `npm test`, `npm run test:server`, `npm run lint`, `curl -i` kiểm tra `/api/profiles`, POST `profileId` sai (400), GET `/api/swipes`; `git ls-files .env` và `git grep "mongodb+srv"` (rỗng); Lighthouse trên bản build.
+
+## Lỗi 12: Script tạo ảnh gallery ghép đường dẫn sai từ `URL.pathname` (HW1)
+
+**Commit sửa:** `fix: resolve gallery output path with file url`
+
+**AI viết ra:**
+```js
+import { join } from 'node:path';
+const outputDir = new URL('../public/gallery/', import.meta.url);
+writeFileSync(join(outputDir.pathname, `${id}.svg`), svg);
+```
+
+**Sai ở đâu:** `URL.pathname` giữ nguyên ký tự mã hóa phần trăm (ví dụ khoảng trắng thành `%20`) và trên Windows có dạng `/C:/...`, nên đường dẫn ghi file sai. Script chạy trên máy em chưa lỗi nhưng không an toàn khi thư mục có khoảng trắng hoặc ký tự đặc biệt.
+
+**Em phát hiện bằng cách:** đọc script khi review, không do test (script không có test).
+
+**Em sửa thành:**
+```js
+writeFileSync(new URL(`${id}.svg`, outputDir), svg);
+```
+và bỏ import `join`.

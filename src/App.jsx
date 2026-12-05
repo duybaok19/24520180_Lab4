@@ -12,6 +12,7 @@ import NotFound from './people/NotFound';
 import SimpleForm from './form/SimpleForm';
 import ForumChannels from './forum/ForumChannels';
 import PhotoGalleryLayout from './gallery/PhotoGalleryLayout';
+import { SwipeDeck } from './swipe/SwipeDeck';
 
 import './people/people.css';
 import './forum/forum.css';
@@ -34,6 +35,10 @@ function App() {
 
         <NavLink to="/gallery">
           Gallery
+        </NavLink>
+
+        <NavLink to="/swipe">
+          Swipe
         </NavLink>
       </nav>
 
@@ -58,6 +63,8 @@ function App() {
 
         <Route path="/gallery" element={<PhotoGalleryLayout />} />
 
+        <Route path="/swipe" element={<SwipeDeck />} />
+
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
@@ -65,7 +72,6 @@ function App() {
 }
 
 export default App;
-
 
 
 

@@ -189,6 +189,7 @@ describe('SwipeDeck', () => {
 
     expect(await screen.findByRole('alert')).not.toBeEmptyDOMElement();
     expect(screen.queryByRole('article')).not.toBeInTheDocument();
+    expect(screen.queryByText('Hết thẻ')).not.toBeInTheDocument();
   });
 
   describe('bàn phím', () => {
@@ -304,10 +305,10 @@ describe('SwipeDeck', () => {
 
   describe('gesture kéo (pointer)', () => {
     it.each([
-      ['phải', 60, 0, 'LIKE', 10],
-      ['trái', -60, 0, 'NOPE', -5],
-      ['lên', 0, -70, 'PASS', -5],
-    ])('kéo %s vượt ngưỡng 50px gửi %s', async (_label, dx, dy, action, score) => {
+      ['phải', 'LIKE', 60, 0, 10],
+      ['trái', 'NOPE', -60, 0, -5],
+      ['lên', 'PASS', 0, -70, -5],
+    ])('kéo %s vượt ngưỡng 50px gửi %s', async (_label, action, dx, dy, score) => {
       await renderDeck();
 
       drag(screen.getByRole('article'), dx, dy);

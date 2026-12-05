@@ -12,6 +12,8 @@ export function useSwipeDeck() {
   const [history, setHistory] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  // true chỉ khi tải hồ sơ + lịch sử thành công (phân biệt "hết thẻ" với "tải lỗi").
+  const [loaded, setLoaded] = useState(false);
 
   // Khóa đồng bộ để ngăn swipe/undo chồng request.
   const requestInFlight = useRef(false);
@@ -61,6 +63,7 @@ export function useSwipeDeck() {
           }))
         );
 
+        setLoaded(true);
         setError(null);
       } catch (err) {
         if (controller.signal.aborted || err.name === 'AbortError') {
@@ -179,6 +182,7 @@ export function useSwipeDeck() {
     score,
     error,
     loading,
+    loaded,
     swipe,
     undo,
   };

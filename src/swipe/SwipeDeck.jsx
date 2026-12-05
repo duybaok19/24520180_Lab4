@@ -15,6 +15,7 @@ export function SwipeDeck() {
     score,
     error,
     loading,
+    loaded,
     swipe,
     undo,
   } = useSwipeDeck();
@@ -194,11 +195,11 @@ export function SwipeDeck() {
               </section>
             )}
         </article>
-      ) : (
+      ) : loaded ? (
         <section className="swipe-deck__status">
           <p>Hết thẻ</p>
         </section>
-      )}
+      ) : null}
 
       {error && (
         <p className="swipe-deck__error" role="alert">

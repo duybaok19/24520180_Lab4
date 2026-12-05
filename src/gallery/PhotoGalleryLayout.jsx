@@ -14,13 +14,11 @@ export default function PhotoGalleryLayout() {
       ? PHOTOS
       : PHOTOS.filter((photo) => photo.category === category);
 
-  // Ảnh được chọn lấy trực tiếp từ URL.
   const selectedPhoto =
     PHOTOS.find((photo) => photo.id === searchParams.get('photoId')) ?? null;
 
   const dialogRef = useRef(null);
 
-  // Đồng bộ trạng thái dialog với selectedPhoto.
   useEffect(() => {
     const dialog = dialogRef.current;
 
@@ -33,7 +31,6 @@ export default function PhotoGalleryLayout() {
     }
   }, [selectedPhoto]);
 
-  // Khi dialog đóng bằng Esc hoặc nút Đóng, xóa photoId khỏi URL.
   const handleClose = () => {
     if (!searchParams.has('photoId')) return;
 
@@ -46,17 +43,14 @@ export default function PhotoGalleryLayout() {
 
   return (
     <main className="photo-gallery">
+      <title>Thư viện ảnh</title>
       <h1>Thư viện ảnh</h1>
 
       <nav aria-label="Photo categories" className="photo-categories">
         {categories.map((item) => (
           <Link
             key={item}
-            to={
-              item === 'all'
-                ? '/gallery'
-                : `/gallery?category=${item}`
-            }
+            to={item === 'all' ? '/gallery' : `/gallery?category=${item}`}
             aria-current={category === item ? 'true' : undefined}
           >
             {item}
@@ -65,7 +59,7 @@ export default function PhotoGalleryLayout() {
       </nav>
 
       <ul className="photo-grid">
-        {visiblePhotos.map((photo) => {
+        {visiblePhotos.map((photo, index) => {
           const params = new URLSearchParams();
 
           if (category !== 'all') {
@@ -86,7 +80,7 @@ export default function PhotoGalleryLayout() {
                     alt={photo.alt}
                     width={photo.width}
                     height={photo.height}
-                    loading="lazy"
+                    loading={index < 4 ? 'eager' : 'lazy'}
                   />
                   <figcaption>{photo.title}</figcaption>
                 </figure>
@@ -125,3 +119,4 @@ export default function PhotoGalleryLayout() {
     </main>
   );
 }
+
